@@ -1574,11 +1574,11 @@ export default function App() {
   const [apiConfigModalOpen, setApiConfigModalOpen] = useState(false);
   const [dataGovApiKey, setDataGovApiKey] = useState('');
   const [abdmSandboxToken, setAbdmSandboxToken] = useState('');
-  const [groqWorkerUrl, setGroqWorkerUrl] = useState('');
+  const [groqWorkerUrl, setGroqWorkerUrl] = useState('https://medcare.clbrsnc.workers.dev');
   const [groqApiKey, setGroqApiKey] = useState('');
   const [groqModel, setGroqModel] = useState('llama-3.3-70b-versatile');
   const [aiEngineMode, setAiEngineMode] = useState('hybrid');
-  const [aiStatusBadge, setAiStatusBadge] = useState('Hybrid Ready (Deterministic + Groq)');
+  const [aiStatusBadge, setAiStatusBadge] = useState('Cloudflare Worker + Groq Live');
   const [isAiThinking, setIsAiThinking] = useState(false);
   const [summaryConsentChecked, setSummaryConsentChecked] = useState(false);
   const [summaryCopied, setSummaryCopied] = useState(false);

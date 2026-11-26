@@ -13,7 +13,6 @@ import {
   Clock,
   CheckCircle2,
   AlertTriangle,
-  Sparkles,
   Upload,
   X,
   ExternalLink,
@@ -155,7 +154,7 @@ const QUICK_SYMPTOMS = [
   }
 ];
 
-// ==================== 20 CORE ADULT CLINICAL PATHWAYS ====================
+// ==================== 20 CORE ADULT CLINICAL PATHWAYS (OFFLINE / DETERMINISTIC BACKUP) ====================
 const CLINICAL_PATHWAYS = [
   {
     id: 'p01_viral_fever',
@@ -535,32 +534,32 @@ const CLINICAL_PATHWAYS = [
     symptomEn: 'Acidity / GERD & Gastritis',
     symptomBn: 'অ্যাসিডিটি / গ্যাস্ট্রাইটিস',
     specialty: 'Gastroenterologist / General Physician',
-    keywords: ['acidity', 'heartburn', 'gastric', 'reflux', 'upper stomach', 'অ্যাসিডিটি', 'গ্যাস্ট্রিক', 'বুকে জ্বালা', 'বুকে জ্বালাপোড়া', 'বুক জ্বালা', 'বুক জ্বালাপোড়া', 'buk jala', 'buk jalapora', 'pet jala', 'gas', 'ombul'],
+    keywords: ['acidity', 'heartburn', 'gastric', 'reflux', 'upper stomach', 'অ্যাসিডিটি', 'গ্যাস্ট্রিক', 'গ্যাস', 'গাস', 'পেট ফাঁপা', 'অম্বল', 'টক ঢেঁকুর', 'বুকে জ্বালা', 'বুকে জ্বালাপোড়া', 'বুক জ্বালা', 'বুক জ্বালাপোড়া', 'buk jala', 'buk jalapora', 'pet jala', 'gas', 'gash', 'ombul', 'ombol'],
     questionsEn: [
-      'Does the burning occur mainly after meals or lying down, and is there any chest pressure spreading to arm/jaw?',
+      'Does the burning or gas occur mainly after meals or lying down, and is there any chest pressure spreading to arm/jaw?',
       'Have you noticed black stools, vomiting blood, unexplained weight loss, or difficulty swallowing?',
       'Are you taking any painkillers (NSAIDs) or blood thinners?'
     ],
     questionsBn: [
-      'জ্বালাপোড়া কি মূলত খাওয়ার পর বা শুয়ে পড়লে বাড়ে, এবং বুকে চাপ বা হাতে ব্যথা ছড়াচ্ছে কি?',
+      'গ্যাস বা জ্বালাপোড়া কি মূলত খাওয়ার পর বা শুয়ে পড়লে বাড়ে, এবং বুকে চাপ বা হাতে ব্যথা ছড়াচ্ছে কি?',
       'কালো পায়খানা, রক্তবমি, ওজন কমে যাওয়া বা খাবার গিলতে কষ্ট হচ্ছে কি?',
       'আপনি কি কোনো ব্যথানাশক বা রক্ত পাতলা করার ওষুধ খাচ্ছেন?'
     ],
     differentialsEn: [
       'Gastroesophageal reflux disease (GERD) or functional dyspepsia',
-      'Acute gastritis (often linked to irregular meals, spicy food, or NSAIDs)'
+      'Acute gastritis or excess intestinal gas / bloating'
     ],
     differentialsBn: [
       'গ্যাস্ট্রোইসোফেজিয়াল রিফ্লাক্স (GERD) বা ডিসপেপসিয়া',
-      'অ্যাকিউট গ্যাস্ট্রাইটিস'
+      'অ্যাকিউট গ্যাস্ট্রাইটিস বা পেটে গ্যাস ও অম্বল'
     ],
     selfCareEn: [
       'Eat smaller, timely meals; avoid lying flat for at least 2–3 hours after eating.',
-      'Limit spicy, oily foods, caffeine, tobacco, and alcohol.'
+      'Limit spicy, oily foods, carbonated drinks, caffeine, tobacco, and alcohol.'
     ],
     selfCareBn: [
       'অল্প করে সময়মতো খাবার খান এবং খাওয়ার অন্তত ২-৩ ঘণ্টা পর ঘুমাতে যান।',
-      'অতিরিক্ত তেল-মসলা, ক্যাফেইন ও ধূমপান এড়িয়ে চলুন।'
+      'অতিরিক্ত তেল-মসলা, কোল্ড ড্রিংকস, ক্যাফেইন ও ধূমপান এড়িয়ে চলুন।'
     ],
     otcGeneric: 'Antacid (Magaldrate / Aluminium-Magnesium Hydroxide) or Famotidine',
     sourceCitation: 'ICMR STW — Dyspepsia & GERD'
@@ -607,7 +606,7 @@ const CLINICAL_PATHWAYS = [
     symptomEn: 'Constipation & Abdominal Bloating',
     symptomBn: 'কোষ্ঠকাঠিন্য ও পেট ফাঁপা',
     specialty: 'Gastroenterologist / General Physician',
-    keywords: ['constipation', 'bloating', 'hard stool', 'gas', 'কোষ্ঠকাঠিন্য'],
+    keywords: ['constipation', 'bloating', 'hard stool', 'কোষ্ঠকাঠিন্য'],
     questionsEn: [
       'How long has bowel movement been infrequent or strained, and are you still passing gas?',
       'Do you have severe abdominal pain, persistent vomiting, or blood in stools?',
@@ -859,7 +858,7 @@ const CLINICAL_PATHWAYS = [
     symptomEn: 'Uncomplicated Lower Urinary Tract Symptoms',
     symptomBn: 'প্রস্রাবে জ্বালাপোড়া (UTI স্ক্রিনিং)',
     specialty: 'General Physician / Urologist / Gynecologist',
-    keywords: ['urine', 'burning urination', 'uti', 'frequent urination', 'প্রস্রাবে জ্বালা', 'prosrab', 'peshab'],
+    keywords: ['urine', 'burning urination', 'uti', 'frequent urination', 'প্রস্রাবে জ্বালা', 'প্রস্রাবে জ্বালাপোড়া', 'prosrab', 'peshab'],
     questionsEn: [
       'Do you have burning on urination and frequent urge, without fever, chills, or flank/back pain?',
       'Could you be pregnant, or are you experiencing vaginal discharge or severe lower abdominal pain?',
@@ -896,7 +895,7 @@ function checkRedFlags(text) {
   const lower = (text || '').toLowerCase();
 
   if (
-    /\b(child|baby|infant|toddler|kid|my son|my daughter|year old boy|year old girl|under 18|1[0-7] years old|[1-9] years old)\b/i.test(
+    /\b(child|baby|infant|toddler|kid|my son|my daughter|under 18|1[0-7] years old|[1-9] years old)\b/i.test(
       lower
     ) ||
     lower.includes('বাচ্চা') ||
@@ -912,7 +911,7 @@ function checkRedFlags(text) {
     };
   }
 
-    const emergencyPatterns = [
+  const emergencyPatterns = [
     /chest (pain|tightness|pressure|heaviness)/i,
     /shortness of breath|trouble breathing|cannot breathe|breathless|gasping/i,
     /slurred speech|face droop|arm weakness|stroke|paralysis|seizure|unconscious|fainted/i,
@@ -1360,8 +1359,15 @@ function getISTTimeContext() {
 
 // ==================== CLIENT-SIDE PHONETIC BANGLA TRANSLITERATION ENGINE ====================
 const BANGLA_MEDICAL_PHONETIC_MAP = {
+  gas: ['গ্যাস'],
+  gash: ['গ্যাস'],
+  gastric: ['গ্যাস্ট্রিক'],
+  acidity: ['অ্যাসিডিটি'],
+  ombul: ['অম্বল'],
+  ombol: ['অম্বল'],
   pet: ['পেট', 'পেটে'],
   pete: ['পেটে', 'পেট'],
+  fapa: ['ফাঁপা'],
   batha: ['ব্যথা', 'ব্যাথা'],
   betha: ['ব্যথা', 'ব্যাথা'],
   byatha: ['ব্যথা', 'ব্যাথা'],
@@ -1413,6 +1419,7 @@ const BANGLA_MEDICAL_PHONETIC_MAP = {
   amar: ['আমার'],
   ache: ['আছে'],
   hochhe: ['হচ্ছে'],
+  hoyeche: ['হয়েছে'],
   din: ['দিন'],
   dhore: ['ধরে'],
   oshudh: ['ওষুধ'],
@@ -1441,7 +1448,6 @@ function phoneticSyllableToBangla(word) {
     ['s', 'স'], ['h', 'হ'], ['a', 'া'], ['i', 'ি'], ['u', 'ু'],
     ['e', 'ে'], ['o', 'ো']
   ];
-  // Handle leading vowels
   s = s
     .replace(/^aa/, 'আ')
     .replace(/^a/, 'অ')
@@ -1467,7 +1473,7 @@ function getBanglaSuggestionsForWord(rawWord) {
 
 // ==================== BRAND LOGO COMPONENT (FULL-BLEED TRANSPARENT EMBLEM) ====================
 function MedCareLogo({ size = 'lg' }) {
-  const dim = size === 'lg' ? 'w-14 h-14 sm:w-16 sm:h-16' : 'w-11 h-11';
+  const dim = size === 'lg' ? 'w-12 h-12 sm:w-16 sm:h-16' : 'w-10 h-10';
   return (
     <div
       className={`${dim} rounded-2xl bg-white/95 shadow-md flex items-center justify-center overflow-hidden shrink-0 border border-teal-200/60`}
@@ -1585,7 +1591,7 @@ export default function App() {
   const [outOfScopeTurnCount, setOutOfScopeTurnCount] = useState(0);
   const [assessmentClosed, setAssessmentClosed] = useState(false);
 
-  // Phonetic English-to-Bengali Typing Assistant State (active by default in 'bn' mode, user-editable)
+  // Phonetic English-to-Bengali Typing Assistant State
   const [phoneticBnEnabled, setPhoneticBnEnabled] = useState(true);
   const [lastRawEnglishInput, setLastRawEnglishInput] = useState('');
 
@@ -1623,7 +1629,6 @@ export default function App() {
     }
   }
 
-  // Live ticking IST clock
   const [istTime, setIstTime] = useState(() => getISTTimeContext());
   useEffect(() => {
     const timer = setInterval(() => {
@@ -1634,13 +1639,11 @@ export default function App() {
 
   const t = TRANSLATIONS[lang];
 
-  // Daily rotating wellness tip index based on day of year
   const dailyTipIndex = useMemo(() => {
     const dayOfYear = Math.floor(Date.now() / 86400000);
     return dayOfYear % WELLNESS_PILLARS.length;
   }, []);
 
-  // Clear entire session state
   function handleClearSession() {
     setChatInput('');
     setChatMessages([]);
@@ -1674,7 +1677,7 @@ export default function App() {
       );
   }
 
-  async function queryGroqClinicalAssistant({ userText, facts, attachedNotes, language }) {
+  async function queryGroqClinicalAssistant({ userText, history, facts, attachedNotes, language, userTurnCount }) {
     const endpoint = groqWorkerUrl.trim()
       ? `${groqWorkerUrl.trim().replace(/\/$/, '')}/api/v1/ai/assess`
       : groqApiKey.trim()
@@ -1685,22 +1688,24 @@ export default function App() {
       return null;
     }
 
-    const systemPrompt = `You are MedCare Pro (Mindful Medical Mapping), a cautious, evidence-grounded adult (18+) health-information and healthcare-navigation assistant in India.
+    const systemPrompt = `You are MedCare Pro (Mindful Medical Mapping), a cautious, empathetic, evidence-grounded adult (18+) clinical triage and healthcare-navigation assistant in India.
+UNDERSTANDING USER INPUTS:
+- Users may write in English, Bengali script (বাংলা), or Romanized Banglish (e.g., "gash hoyeche" / "গাস হয়েছে" = gas/acidity, "konota nei" = none of these).
+- If the user says "none of these" / "konota nei" / "কোনোটা নেই", politely ask them to describe their physical symptom in their own words (where and since when), with isComplete: false.
+- Review conversation history and NEVER repeat a question already asked. Ask ONE targeted follow-up question per turn.
+- By User Turn 3 (current turn: ${userTurnCount}), set "isComplete": true and summarize next steps.
 CRITICAL SAFETY RULES:
 1. Never claim a definitive diagnosis ("you have X"). Use "possible explanations".
 2. Never prescribe antibiotics, steroids, controlled drugs, or prescription-only medicines.
 3. Never use commercial brand names; use generic INN names only (e.g., Paracetamol, Cetirizine, ORS).
-4. Respond in ${language === 'bn' ? 'Bengali (বাংলা) keeping generic medicine names in Latin script' : 'clear, empathetic English'}.
+4. Respond in ${language === 'bn' ? 'natural Bengali (বাংলা) keeping generic medicine names in Latin script' : 'clear, empathetic English'}.
 5. Return ONLY valid JSON with keys:
-   "reply": string (concise, warm response + 1 targeted follow-up question),
-   "explanations": string[] (2-3 plausible non-diagnostic possibilities),
-   "selfCare": string[] (2-3 conservative evidence-based self-care steps),
+   "reply": string,
+   "explanations": string[],
+   "selfCare": string[],
    "recommendedSpecialty": string,
-   "urgency": "GREEN" | "YELLOW" | "AMBER"`;
-
-    const userPayload = `User statement: "${userText}"
-Extracted session facts: ${JSON.stringify(facts)}
-Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
+   "urgency": "GREEN" | "YELLOW" | "AMBER",
+   "isComplete": boolean`;
 
     try {
       setIsAiThinking(true);
@@ -1709,12 +1714,19 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
         headers['Authorization'] = `Bearer ${groqApiKey.trim()}`;
       }
 
+      const formattedHistory = (history || [])
+        .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && m.text)
+        .slice(-10)
+        .map((m) => ({ role: m.role, content: String(m.text).slice(0, 800) }));
+
       const body = groqWorkerUrl.trim()
         ? JSON.stringify({
             message: userText,
+            history: (history || []).slice(-10),
             facts,
             attachedNotes,
             language,
+            userTurnCount,
             model: groqModel
           })
         : JSON.stringify({
@@ -1723,7 +1735,11 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
             response_format: { type: 'json_object' },
             messages: [
               { role: 'system', content: systemPrompt },
-              { role: 'user', content: userPayload }
+              ...formattedHistory,
+              {
+                role: 'user',
+                content: `Latest user statement: "${userText}"\nTurn: ${userTurnCount}\nExtracted session facts: ${JSON.stringify(facts)}\nAttached notes: "${attachedNotes || 'None'}"`
+              }
             ]
           });
 
@@ -1748,7 +1764,8 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
           : [],
         selfCare: Array.isArray(parsed.selfCare) ? parsed.selfCare.map(sanitizeClinicalAiText) : [],
         recommendedSpecialty: parsed.recommendedSpecialty || 'General Physician',
-        urgency: ['GREEN', 'YELLOW', 'AMBER'].includes(parsed.urgency) ? parsed.urgency : 'YELLOW'
+        urgency: ['GREEN', 'YELLOW', 'AMBER'].includes(parsed.urgency) ? parsed.urgency : 'YELLOW',
+        isComplete: Boolean(parsed.isComplete) || userTurnCount >= 3
       };
     } catch {
       setAiStatusBadge('Deterministic Fallback Active (Groq Offline/Quota)');
@@ -1762,9 +1779,11 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
     const text = (rawInput || chatInput).trim();
     if (!text) return;
 
-    setChatMessages((prev) => [...prev, { role: 'user', text }]);
+    const updatedHistory = [...chatMessages, { role: 'user', text }];
+    setChatMessages(updatedHistory);
     setChatInput('');
 
+    // Layer A: Deterministic Red-Flag & Under-18 Gate
     const redFlagHit = checkRedFlags(text);
     if (redFlagHit) {
       setUrgencyLevel(redFlagHit.level);
@@ -1783,6 +1802,13 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
       return;
     }
 
+    const lower = text.toLowerCase();
+    const isNoneOfThese =
+      /\b(none of these|none|konota nei|konotai na|konota na|kichu na|onno kichu|other symptom)\b/i.test(lower) ||
+      text.includes('কোনোটা নেই') ||
+      text.includes('কোনোটাই না') ||
+      text.includes('অন্য সমস্যা');
+
     const newFacts = [...extractedFacts];
     const addFact = (field, value) => {
       if (!newFacts.some((f) => f.field === field && f.value.toLowerCase() === value.toLowerCase())) {
@@ -1790,13 +1816,14 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
       }
     };
 
-    if (newFacts.length === 0) {
-      addFact('Primary Concern', text);
-    } else {
-      addFact(`Follow-up (${newFacts.length})`, text);
+    if (!isNoneOfThese) {
+      if (newFacts.length === 0) {
+        addFact('Primary Concern', text);
+      } else {
+        addFact(`Follow-up (${newFacts.length})`, text);
+      }
     }
 
-    const lower = text.toLowerCase();
     if (lower.includes('no allerg') || lower.includes('কোনো অ্যালার্জি নেই')) {
       setAllergyStatus('none');
       addFact('Allergies', 'None reported');
@@ -1813,13 +1840,12 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
 
     setExtractedFacts(newFacts);
 
-    // Detect whether the user typed Bengali Unicode script vs. English/Romanized text
     const isBengaliScript = /[\u0980-\u09FF]/.test(text);
     const replyLang = isBengaliScript ? 'bn' : lang;
+    const meaningfulUserTurns = newFacts.length;
 
-    // Combine current turn + prior session facts so multi-turn clues match dynamically
+    // Match pathway in background for OTC safety guardrails, but DO NOT lock LLM into rigid scripts
     const combinedContext = `${newFacts.map((f) => f.value).join(' ')} ${text}`.toLowerCase();
-
     const matched =
       activePathway ||
       CLINICAL_PATHWAYS.find((p) =>
@@ -1832,11 +1858,14 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
       setSpecialtyFilter(matched.specialty);
     }
 
+    // Primary Intelligence: Query Groq AI with full conversation history FIRST
     const aiResult = await queryGroqClinicalAssistant({
       userText: text,
+      history: chatMessages,
       facts: newFacts,
       attachedNotes: uploadedDocs.map((d) => `${d.name}: ${d.notes}`).join(' | '),
-      language: replyLang
+      language: replyLang,
+      userTurnCount: Math.max(1, meaningfulUserTurns)
     });
 
     if (aiResult && aiResult.reply) {
@@ -1853,12 +1882,35 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
       if (allergyStatus === 'none' && pregnancyStatus !== 'yes' && matched?.otcGeneric) {
         setOtcDecision('ALLOW');
       }
+      if (aiResult.isComplete && !isNoneOfThese) {
+        setAssessmentClosed(true);
+      }
       setChatMessages((prev) => [
         ...prev,
         {
           role: 'assistant',
           text: aiResult.reply,
-          badge: `AI-Assisted • ${aiResult.recommendedSpecialty}`
+          badge: aiResult.isComplete
+            ? `Assessment Complete • ${aiResult.recommendedSpecialty}`
+            : `AI Guided Q&A • ${aiResult.recommendedSpecialty}`,
+          offerCareFinder: aiResult.isComplete
+        }
+      ]);
+      return;
+    }
+
+    // Offline / Fallback Deterministic Engine
+    if (isNoneOfThese) {
+      setUrgencyLevel('GREY');
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text:
+            replyLang === 'bn'
+              ? 'ঠিক আছে। অনুগ্রহ করে আপনার ভাষায় লিখুন শরীরের ঠিক কোথায় কী ধরনের অস্বস্তি বা ব্যথা হচ্ছে এবং কতদিন ধরে হচ্ছে?'
+              : 'Understood. Please describe in your own words where in your body you feel pain or discomfort and how long it has been happening:',
+          badge: 'Describe Custom Symptom'
         }
       ]);
       return;
@@ -1901,7 +1953,7 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
           {
             role: 'assistant',
             text:
-              lang === 'bn'
+              replyLang === 'bn'
                 ? `ধন্যবাদ। আপনার তথ্যের ভিত্তিতে প্রাথমিক মূল্যায়ন সম্পন্ন হয়েছে। সম্ভাব্য কারণ, নিরাপদ ঘরোয়া যত্ন এবং ${matched.specialty}-এর পরামর্শ নিচে আপডেট করা হয়েছে।`
                 : `Thank you. Based on your answers, I have updated the plausible non-diagnostic explanations, conservative self-care steps, and ${matched.specialty} navigation guidance below.`,
             badge: `Assessment Complete • ${matched.specialty}`
@@ -1909,10 +1961,8 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
         ]);
       }
     } else {
-      // Multi-turn conversational handling for non-pathway / unclear inputs:
-      // 1) Insist on clarifying the physical symptom first if input is vague/non-medical
       const hasPhysicalDescriptor =
-        /\b(pain|ache|fever|cough|cold|rash|itch|burn|vomit|nausea|dizzy|swell|bleed|tired|weak|breath|cramp|head|stomach|chest|back|neck|throat|ear|eye|skin|urine|joint|knee|leg|arm|bp|sugar|sleep|anxiety|period|pelvic|poti|paykhana|jor|byatha|betha|batha|kashi|sordi|sardi|bomi|matha|pet|buk|komor|ghar|chokh|kan|prosrab|ব্যথা|জ্বর|কাশি|সর্দি|বমি|মাথা|পেট|বুক|কোমর|ঘাড়|চোখ|কান|ত্বক|প্রস্রাব|দুর্বল)\b/i.test(
+        /\b(pain|ache|fever|cough|cold|rash|itch|burn|vomit|nausea|dizzy|swell|bleed|tired|weak|breath|cramp|head|stomach|chest|back|neck|throat|ear|eye|skin|urine|joint|knee|leg|arm|bp|sugar|sleep|anxiety|period|pelvic|gas|poti|paykhana|jor|byatha|betha|batha|kashi|sordi|sardi|bomi|matha|pet|buk|komor|ghar|chokh|kan|prosrab|ব্যথা|জ্বর|কাশি|সর্দি|বমি|মাথা|পেট|বুক|কোমর|ঘাড়|চোখ|কান|ত্বক|প্রস্রাব|দুর্বল|গ্যাস|গাস)\b/i.test(
           combinedContext
         );
 
@@ -1932,7 +1982,7 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
               { labelEn: 'Fever & Body Ache', labelBn: 'জ্বর ও গায়ে ব্যথা', promptEn: 'I have fever and body ache', promptBn: 'আমার জ্বর ও গায়ে ব্যথা হচ্ছে' },
               { labelEn: 'Stomach Pain / Loose Motion', labelBn: 'পেট ব্যথা / পাতলা পায়খানা', promptEn: 'I have stomach pain and loose motion', promptBn: 'আমার পেট ব্যথা ও পাতলা পায়খানা হচ্ছে' },
               { labelEn: 'Cold, Cough & Sore Throat', labelBn: 'সর্দি, কাশি ও গলা ব্যথা', promptEn: 'I have cold, cough and sore throat', promptBn: 'আমার সর্দি, কাশি ও গলা ব্যথা হচ্ছে' },
-              { labelEn: 'Acidity & Heartburn', labelBn: 'অ্যাসিডিটি ও বুক জ্বালা', promptEn: 'I have acidity and burning sensation in stomach', promptBn: 'আমার অ্যাসিডিটি ও বুক জ্বালাপোড়া হচ্ছে' },
+              { labelEn: 'Acidity & Gas', labelBn: 'অ্যাসিডিটি ও গ্যাস', promptEn: 'I have acidity and gas in stomach', promptBn: 'আমার অ্যাসিডিটি ও গ্যাস হয়েছে' },
               { labelEn: 'Headache / Migraine', labelBn: 'মাথাব্যথা / মাইগ্রেন', promptEn: 'I have a persistent headache', promptBn: 'আমার মাথাব্যথা হচ্ছে' },
               { labelEn: 'Back, Neck or Joint Pain', labelBn: 'কোমর, ঘাড় বা গাঁটে ব্যথা', promptEn: 'I have lower back and joint pain', promptBn: 'আমার কোমর ও গাঁটে ব্যথা হচ্ছে' },
               { labelEn: 'Skin Rash & Itching', labelBn: 'ত্বকে র‍্যাশ ও চুলকানি', promptEn: 'I have an itchy skin rash', promptBn: 'আমার ত্বকে র‍্যাশ ও চুলকানি হচ্ছে' },
@@ -1943,39 +1993,10 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
         return;
       }
 
-      const inferredSpec =
-        lower.includes('period') || lower.includes('pelvic') || lower.includes('menstrual')
-          ? 'Gynecologist & Obstetrician'
-          : lower.includes('eye') || lower.includes('vision') || lower.includes('blur')
-          ? 'Ophthalmologist'
-          : lower.includes('ear') || lower.includes('hearing')
-          ? 'ENT Specialist'
-          : lower.includes('palpitation') || lower.includes('bp') || lower.includes('blood pressure')
-          ? 'Cardiologist'
-          : lower.includes('sugar') || lower.includes('thyroid') || lower.includes('diabetes')
-          ? 'Endocrinologist'
-          : lower.includes('anxiety') || lower.includes('depress') || lower.includes('sleep')
-          ? 'Psychiatrist'
-          : 'General Physician';
-
+      const inferredSpec = 'General Physician';
       setSpecialtyFilter(inferredSpec);
 
-      // 2) Distinct cross-questions on Turn 1 vs Turn 2 (never repeat the same question)
-      if (outOfScopeTurnCount === 0) {
-        setOutOfScopeTurnCount(1);
-        setUrgencyLevel('YELLOW');
-        setChatMessages((prev) => [
-          ...prev,
-          {
-            role: 'assistant',
-            text:
-              replyLang === 'bn'
-                ? 'বিষয়টি ভালোভাবে বোঝার জন্য প্রথমে জানান: এই সমস্যাটি ঠিক কতদিন বা কত ঘণ্টা ধরে হচ্ছে এবং ব্যথা বা অস্বস্তি কি ধীরে ধীরে বাড়ছে?'
-                : 'To understand this better first: how many days or hours have you had this issue, and is the discomfort mild, moderate, or getting worse?',
-            badge: 'Cross-Question 1/2 • Onset & Severity'
-          }
-        ]);
-      } else if (outOfScopeTurnCount === 1) {
+      if (outOfScopeTurnCount <= 1) {
         setOutOfScopeTurnCount(2);
         setUrgencyLevel('YELLOW');
         setChatMessages((prev) => [
@@ -1984,16 +2005,16 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
             role: 'assistant',
             text:
               replyLang === 'bn'
-                ? 'দ্বিতীয় প্রশ্ন: এর সাথে কি জ্বর, বমি ভাব, দুর্বলতা বা অন্য কোনো উপসর্গ আছে, এবং আপনি কি ইতিমধ্যে কোনো ওষুধ খেয়েছেন?'
-                : 'Second check: do you also have fever, nausea, weakness, or any other associated symptoms, and have you taken any medicine for this yet?',
-            badge: 'Cross-Question 2/2 • Associated Symptoms'
+                ? 'বিষয়টি ভালোভাবে বোঝার জন্য জানান: এই সমস্যাটি কতদিন ধরে হচ্ছে এবং এর সাথে কি জ্বর, বমি ভাব বা দুর্বলতা আছে?'
+                : 'To understand this better: how long have you had this symptom, and do you also have fever, nausea, or weakness?',
+            badge: 'Follow-Up Question'
           }
         ]);
       } else {
         setUrgencyLevel('YELLOW');
         setAssessmentClosed(true);
         setDifferentialList([
-          `Based on your responses, your symptoms require direct clinical examination by a ${inferredSpec}.`,
+          `Based on your responses, your symptoms warrant direct clinical examination by a ${inferredSpec}.`,
           'Remote text Q&A cannot replace physical examination or diagnostic tests.'
         ]);
         setSelfCareSteps([
@@ -2305,31 +2326,50 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
         </div>
       </div>
 
-      {/* ==================== MAIN BRAND HEADER (#0A4D68) ==================== */}
+      {/* ==================== MAIN BRAND HEADER (#0A4D68 — COMPACT ON MOBILE) ==================== */}
       <header className="bg-[#0A4D68] text-white shadow-md sticky top-0 z-30 print:hidden">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
-          <button
-            onClick={() => setActiveTab('home')}
-            className="flex items-center gap-3.5 text-left group focus:outline-none"
-          >
-            <MedCareLogo size="lg" />
-            <div>
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                  Med<span className="text-[#5CE1E6]">Care</span>
-                </span>
-                <span className="text-sm sm:text-base font-extrabold italic text-[#FF8A75]">
-                  Pro
-                </span>
+        <div className="max-w-7xl mx-auto px-4 py-2.5 sm:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              onClick={() => setActiveTab('home')}
+              className="flex items-center gap-3 text-left group focus:outline-none"
+            >
+              <MedCareLogo size="lg" />
+              <div>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-xl sm:text-3xl font-extrabold tracking-tight text-white">
+                    Med<span className="text-[#5CE1E6]">Care</span>
+                  </span>
+                  <span className="text-xs sm:text-base font-extrabold italic text-[#FF8A75]">
+                    Pro
+                  </span>
+                </div>
+                <p className="text-[11px] sm:text-sm font-medium text-teal-100 tracking-wide">
+                  {t.tagline}
+                </p>
               </div>
-              <p className="text-xs sm:text-sm font-medium text-teal-100 tracking-wide">
-                {t.tagline}
-              </p>
-            </div>
-          </button>
+            </button>
 
-          <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 ml-auto">
-            <nav className="flex flex-wrap items-center gap-1">
+            <div className="flex items-center gap-1.5 lg:hidden">
+              <button
+                onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#003B5C] hover:bg-[#002B44] text-white text-xs font-bold border border-teal-400/30 transition"
+              >
+                <Globe className="w-3.5 h-3.5 text-[#5CE1E6]" />
+                {lang === 'en' ? 'বাংলা' : 'English'}
+              </button>
+              <button
+                onClick={handleClearSession}
+                className="inline-flex items-center gap-1 p-2 rounded-xl bg-white/10 hover:bg-[#E05A47] text-white text-xs font-semibold transition"
+                title="Clear all session data"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between lg:justify-end gap-2 overflow-x-auto pb-0.5 lg:pb-0">
+            <nav className="flex items-center gap-1 flex-nowrap">
               {[
                 { id: 'home', label: t.tabs.home },
                 { id: 'common', label: t.tabs.common },
@@ -2341,7 +2381,7 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                  className={`px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
                     activeTab === tab.id
                       ? 'bg-white text-[#003B5C] shadow-xs'
                       : 'text-teal-50 hover:bg-white/15'
@@ -2352,25 +2392,26 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
               ))}
             </nav>
 
-            <div className="h-5 w-px bg-white/20 hidden sm:block mx-1" />
+            <div className="hidden lg:flex items-center gap-2 ml-2">
+              <div className="h-5 w-px bg-white/20" />
+              <button
+                onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#003B5C] hover:bg-[#002B44] text-white text-xs font-bold border border-teal-400/30 transition"
+                title="Switch English / Bengali"
+              >
+                <Globe className="w-3.5 h-3.5 text-[#5CE1E6]" />
+                {lang === 'en' ? 'বাংলা' : 'English'}
+              </button>
 
-            <button
-              onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#003B5C] hover:bg-[#002B44] text-white text-xs font-bold border border-teal-400/30 transition"
-              title="Switch English / Bengali"
-            >
-              <Globe className="w-3.5 h-3.5 text-[#5CE1E6]" />
-              {lang === 'en' ? 'বাংলা' : 'English'}
-            </button>
-
-            <button
-              onClick={handleClearSession}
-              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-[#E05A47] text-white text-xs font-semibold transition"
-              title="Clear all session data"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">{t.clearSession}</span>
-            </button>
+              <button
+                onClick={handleClearSession}
+                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-[#E05A47] text-white text-xs font-semibold transition"
+                title="Clear all session data"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>{t.clearSession}</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -2479,7 +2520,6 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
               </div>
             </section>
 
-            {/* Quick Symptoms Launchers with Crisp Fine Border & Subtle Tinted Clinical Fill */}
             {adultConfirmed && (
               <section className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -2528,7 +2568,6 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
               </section>
             )}
 
-            {/* 3 Core Pillars */}
             <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div className="bg-white p-6 rounded-2xl border border-slate-300/80 space-y-2 shadow-2xs">
                 <div className="w-10 h-10 rounded-xl bg-teal-50 text-[#008B9A] flex items-center justify-center">
@@ -2581,8 +2620,8 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
                 </h2>
                 <p className="text-xs sm:text-sm text-[#3B556E] mt-1">
                   {lang === 'bn'
-                    ? 'যেকোনো লক্ষণে ক্লিক করলে ধাপে ধাপে প্রশ্নোত্তর শুরু হবে। এর বাইরের সমস্যার জন্য আমাদের স্মার্ট স্পেশালিস্ট রাউটার সঠিক বিশেষজ্ঞের সন্ধান দেবে।'
-                    : 'Select any symptom cluster to launch structured follow-up questions. Concerns beyond these 20 pathways are routed to the appropriate medical specialist.'}
+                    ? 'যেকোনো লক্ষণে ক্লিক করলে ধাপে ধাপে প্রশ্নোত্তর শুরু হবে। এর বাইরের সমস্যার জন্য আমাদের স্মার্ট AI রাউটার সঠিক বিশেষজ্ঞের সন্ধান দেবে।'
+                    : 'Select any symptom cluster to launch structured follow-up questions. Concerns beyond these 20 pathways are handled by our conversational AI router.'}
                 </p>
               </div>
               <button
@@ -2754,14 +2793,21 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
                             >
                               <MapPin className="w-3.5 h-3.5 text-[#5CE1E6]" />
                               {lang === 'bn'
-                                ? 'হ্যাঁ, নিকটস্থ হাসপাতাল ও ডাক্তার দেখান →'
-                                : 'Yes, Open Care Finder for Facilities →'}
+                                ? 'নিকটস্থ হাসপাতাল ও ডাক্তার দেখান →'
+                                : 'Open Care Finder for Facilities →'}
                             </button>
                           </div>
                         )}
                       </div>
                     </div>
                   ))
+                )}
+
+                {isAiThinking && (
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#008B9A] px-2">
+                    <Cpu className="w-4 h-4 animate-pulse" />
+                    <span>{lang === 'bn' ? 'প্রশ্নোত্তর বিশ্লেষণ করা হচ্ছে...' : 'Analyzing clinical context...'}</span>
+                  </div>
                 )}
 
                 {assessmentClosed ? (
@@ -2854,7 +2900,7 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
                         onChange={(e) => handleSmartSymptomInputChange(e.target.value)}
                         placeholder={
                           lang === 'bn'
-                            ? 'ইংরেজি অক্ষরে বাংলা লিখুন (যেমন: pet batha, jor) অথবা সরাসরি বাংলায় লিখুন...'
+                            ? 'ইংরেজি অক্ষরে বাংলা লিখুন (যেমন: gas hoyeche, pet batha) অথবা বাংলায় লিখুন...'
                             : 'Type your physical symptom or reply...'
                         }
                         className="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:border-[#008B9A] focus:outline-none text-sm"
@@ -3266,7 +3312,6 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
         {/* ==================== TAB 5: PERMANENT WELLNESS MODULE (SECTION 6) ==================== */}
         {activeTab === 'wellness' && (
           <div className="space-y-8">
-            {/* Module Hero Header & Governance Notice */}
             <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-300/80 shadow-xs space-y-5">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-2 max-w-3xl">
@@ -3297,7 +3342,6 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
                 </div>
               </div>
 
-              {/* Today's Featured Wellness Spotlight Banner */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-[#F4F9FB] rounded-2xl border border-slate-300/90 overflow-hidden">
                 <div className="lg:col-span-5 h-56 lg:h-auto relative">
                   <img
@@ -3335,7 +3379,6 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
               </div>
             </section>
 
-            {/* 6 Core Preventive Wellness Pillars with Stock Photography */}
             <section className="space-y-4">
               <h3 className="text-lg sm:text-xl font-extrabold text-[#003B5C]">
                 {lang === 'bn'
@@ -3383,9 +3426,7 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
               </div>
             </section>
 
-            {/* Seasonal Health Guidance Relevant to India + Age-Appropriate Preventive Screening */}
             <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Seasonal India Guidance */}
               <div className="bg-white p-6 rounded-2xl border border-slate-300/90 space-y-4 shadow-2xs">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <h3 className="text-base sm:text-lg font-extrabold text-[#003B5C] flex items-center gap-2">
@@ -3432,7 +3473,6 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
                 ))}
               </div>
 
-              {/* Age-Appropriate Preventive Screening Reminders */}
               <div className="bg-white p-6 rounded-2xl border border-slate-300/90 space-y-4 shadow-2xs">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <h3 className="text-base sm:text-lg font-extrabold text-[#003B5C] flex items-center gap-2">
@@ -3499,9 +3539,7 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
               </div>
             </section>
 
-            {/* Health Myth vs. Fact + Opt-In Session-Only Habit Tracker */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Myth vs. Fact (7 cols) */}
               <div className="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-300/90 space-y-4 shadow-2xs">
                 <h3 className="text-base sm:text-lg font-extrabold text-[#003B5C] flex items-center gap-2">
                   <HelpCircle className="w-5 h-5 text-[#008B9A]" />
@@ -3528,7 +3566,6 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
                 </div>
               </div>
 
-              {/* Opt-In Session-Only Daily Habit Tracker (5 cols) */}
               <div className="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-300/90 space-y-4 shadow-2xs">
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -3897,7 +3934,7 @@ Attached prescription/lab report notes: "${attachedNotes || 'None'}"`;
                   type="url"
                   value={groqWorkerUrl}
                   onChange={(e) => setGroqWorkerUrl(e.target.value)}
-                  placeholder="https://medcare-pro-api.your-subdomain.workers.dev"
+                  placeholder="https://medcare.clbrsnc.workers.dev"
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-[#162B3D]"
                 />
               </div>

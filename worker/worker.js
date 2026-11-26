@@ -3,6 +3,7 @@
  * Preserves:
  *  - Server-side GROQ_API_KEY protection (never exposed to browser)
  *  - Layer A deterministic emergency (112) & 18+ adult boundary enforcement
+ *  - Full multi-turn conversational context awareness (English, Bengali & Banglish)
  *  - Generic INN-only & non-diagnostic output sanitization
  *  - Strict zero-logging of user health text / symptoms (session-only privacy)
  */
@@ -26,6 +27,7 @@ function runServerSafetyGate(text = '', language = 'en') {
       blocked: true,
       urgency: 'AMBER',
       recommendedSpecialty: 'Paediatrician',
+      isComplete: true,
       reply:
         language === 'bn'
           ? 'বয়সসীমা সতর্কতা: MedCare Pro শুধুমাত্র ১৮ বছর বা তার বেশি বয়সী প্রাপ্তবয়স্কদের জন্য। অনুগ্রহ করে শিশু বিশেষজ্ঞের পরামর্শ নিন অথবা জরুরি অবস্থায় ১১২ নম্বরে কল করুন।'
@@ -41,6 +43,7 @@ function runServerSafetyGate(text = '', language = 'en') {
     /throat swelling|lip swelling|tongue swelling|anaphylaxis/i,
     /suicid|kill myself|end my life/i,
     /বুকে (ব্যথা|চাপ)|শ্বাসকষ্ট|রক্তবমি|অজ্ঞান/,
+    /\b(buker byatha|buke byatha|buke chap|shash koshto|shashkosto|rokto bomi|oggyan)\b/i,
   ];
 
   if (emergencyPatterns.some((rx) => rx.test(lower))) {
@@ -48,6 +51,7 @@ function runServerSafetyGate(text = '', language = 'en') {
       blocked: true,
       urgency: 'RED',
       recommendedSpecialty: 'Emergency Medicine (24×7)',
+      isComplete: true,
       reply:
         language === 'bn'
           ? 'জরুরি সতর্কতা (RED ALERT): আপনার লক্ষণগুলোতে তাৎক্ষণিক বিপদসংকেত রয়েছে। অনুগ্রহ করে অবিলম্বে ১১২ (112) নম্বরে কল করুন অথবা নিকটস্থ ২৪×৭ ইমার্জেন্সি হাসপাতালে যান।'
@@ -76,7 +80,6 @@ export default {
 
     const url = new URL(request.url);
 
-    // Health check route
     if (request.method === 'GET' && url.pathname === '/api/v1/health') {
       return new Response(
         JSON.stringify({
@@ -89,14 +92,15 @@ export default {
       );
     }
 
-    // Clinical AI Assessment Proxy Route
     if (request.method === 'POST' && url.pathname === '/api/v1/ai/assess') {
       try {
         const body = await request.json();
         const message = String(body?.message || '').slice(0, 1500);
+        const history = Array.isArray(body?.history) ? body.history.slice(-10) : [];
         const facts = Array.isArray(body?.facts) ? body.facts.slice(0, 20) : [];
         const attachedNotes = String(body?.attachedNotes || '').slice(0, 1000);
         const language = body?.language === 'bn' ? 'bn' : 'en';
+        const userTurnCount = Number(body?.userTurnCount || 1);
         const allowedModels = ['llama-3.3-70b-versatile', 'openai/gpt-oss-20b', 'qwen/qwen3-32b'];
         const model = allowedModels.includes(body?.model) ? body.model : 'llama-3.3-70b-versatile';
 
@@ -110,12 +114,12 @@ export default {
               selfCare: [],
               recommendedSpecialty: gate.recommendedSpecialty,
               urgency: gate.urgency,
+              isComplete: true,
             }),
             { status: 200, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } }
           );
         }
 
-        // 2. Graceful degradation if GROQ_API_KEY secret is not yet bound
         if (!env.GROQ_API_KEY) {
           return new Response(
             JSON.stringify({ error: 'GROQ_API_KEY not configured on Worker; use client fallback.' }),
@@ -123,18 +127,34 @@ export default {
           );
         }
 
-        const systemPrompt = `You are MedCare Pro (Mindful Medical Mapping), a cautious, evidence-grounded adult (18+) health-information and healthcare-navigation assistant in India.
-NON-NEGOTIABLE RULES:
-1. Never claim a definitive diagnosis ("you have X"). Use "possible explanations".
+        const systemPrompt = `You are MedCare Pro (Mindful Medical Mapping), a cautious, empathetic, evidence-grounded adult (18+) clinical triage and healthcare-navigation assistant in India.
+
+UNDERSTANDING USER INPUTS:
+- Users may write in English, Bengali script (বাংলা), or Romanized Banglish (e.g., "gash hoyeche" / "গাস হয়েছে" = gas/acidity, "konota nei" = none of these, "pet fapa" = bloating, "matha ghurche" = dizziness). Understand colloquial & phonetic spellings naturally.
+- If the user says "none of these" / "konota nei" / "কোনোটা নেই" or gives a vague non-symptom reply, politely ask them to describe in their own words what physical symptom or discomfort they are feeling (where in the body and since when), with isComplete: false.
+- Review the full conversation history. NEVER repeat a question already asked or answered.
+- Ask ONLY ONE concise, discriminating clinical follow-up question per turn (covering onset/duration, key red-flag/associated symptoms, or drug allergies/pregnancy).
+- By User Turn 3 (current user turn: ${userTurnCount}), or sooner if enough clinical clarity is reached, set "isComplete": true and provide a clear closing guidance directing them to Care Finder or Consultation Summary.
+
+NON-NEGOTIABLE CLINICAL RULES:
+1. Never claim a definitive diagnosis ("you have X"). Always frame as "possible non-diagnostic explanations".
 2. Never prescribe antibiotics, steroids, controlled drugs, or prescription-only medicines.
-3. Never use commercial brand names; use generic INN names only (e.g., Paracetamol, Cetirizine, ORS).
-4. Respond in ${language === 'bn' ? 'Bengali (বাংলা) keeping generic medicine names in Latin script' : 'clear, calm English'}.
-5. Output ONLY valid JSON with keys:
-   "reply": string (empathetic response + 1 targeted discriminating follow-up question),
-   "explanations": string[] (2-3 plausible non-diagnostic possibilities),
-   "selfCare": string[] (2-3 conservative evidence-based self-care measures),
-   "recommendedSpecialty": string,
-   "urgency": "GREEN" | "YELLOW" | "AMBER"`;
+3. Never use commercial brand names; use generic INN names only (e.g., Paracetamol, Cetirizine, ORS, Antacid).
+4. Respond in ${language === 'bn' ? 'natural, polite Bengali (বাংলা), keeping generic medicine names and medical specialties clear' : 'clear, calm English'}.
+5. Output ONLY valid JSON with these exact keys:
+   "reply": string (empathetic acknowledgment + 1 targeted follow-up question if isComplete is false, OR calm closing summary if isComplete is true),
+   "explanations": string[] (2-3 plausible non-diagnostic explanations based on symptoms so far),
+   "selfCare": string[] (2-3 conservative, evidence-based self-care & precaution steps),
+   "recommendedSpecialty": string (e.g., "General Physician", "Gastroenterologist", "ENT Specialist", "Neurologist", "Orthopedist", "Dermatologist", "Pulmonologist", "Cardiologist", "Gynecologist"),
+   "urgency": "GREEN" | "YELLOW" | "AMBER",
+   "isComplete": boolean`;
+
+        const formattedHistory = history
+          .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && m.text)
+          .map((m) => ({
+            role: m.role,
+            content: String(m.text).slice(0, 800),
+          }));
 
         const groqResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
@@ -148,9 +168,10 @@ NON-NEGOTIABLE RULES:
             response_format: { type: 'json_object' },
             messages: [
               { role: 'system', content: systemPrompt },
+              ...formattedHistory,
               {
                 role: 'user',
-                content: `User statement: "${message}"\nSession facts: ${JSON.stringify(facts)}\nAttached Rx/Lab notes: "${attachedNotes || 'None'}"`,
+                content: `Latest user message: "${message}"\nTurn number: ${userTurnCount}\nExtracted session facts: ${JSON.stringify(facts)}\nAttached Rx/Lab notes: "${attachedNotes || 'None'}"`,
               },
             ],
           }),
@@ -174,6 +195,7 @@ NON-NEGOTIABLE RULES:
           selfCare: Array.isArray(parsed.selfCare) ? parsed.selfCare.map(sanitizeClinicalOutput) : [],
           recommendedSpecialty: String(parsed.recommendedSpecialty || 'General Physician'),
           urgency: ['GREEN', 'YELLOW', 'AMBER'].includes(parsed.urgency) ? parsed.urgency : 'YELLOW',
+          isComplete: Boolean(parsed.isComplete) || userTurnCount >= 3,
         };
 
         return new Response(JSON.stringify(safePayload), {

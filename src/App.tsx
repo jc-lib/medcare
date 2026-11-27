@@ -62,11 +62,11 @@ export default function App() {
   const [docNoteInput, setDocNoteInput] = useState('');
 
   // Care Finder (PIN-Code, Single-File 30k Directory & Live OSM) State
-  const [pinInput, setPinInput] = useState('741235');
-  const [activePin, setActivePin] = useState('741235');
+  const [pinInput, setPinInput] = useState('');
+  const [activePin, setActivePin] = useState('');
   const [isGpsMode, setIsGpsMode] = useState(false);
-  const [resolvedLocality, setResolvedLocality] = useState('Kalyani, Nadia, West Bengal');
-  const [coords, setCoords] = useState<Coordinates>({ lat: 22.9747, lon: 88.4337 });
+  const [resolvedLocality, setResolvedLocality] = useState('');
+  const [coords, setCoords] = useState<Coordinates>({ lat: 20.5937, lon: 78.9629 });
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [specialtyFilter, setSpecialtyFilter] = useState('All Specialties');
   const [pharmacyRadiusKm, setPharmacyRadiusKm] = useState(8);
@@ -388,6 +388,9 @@ export default function App() {
     }
 
     const lower = text.toLowerCase();
+    const isBengaliScript = /[\u0980-\u09FF]/.test(text);
+    const replyLang: Language = isBengaliScript ? 'bn' : lang;
+
     const isNoneOfThese =
       /\b(none of these|none|konota nei|konotai na|konota na|kichu na|onno kichu|other symptom)\b/i.test(
         lower
@@ -395,6 +398,90 @@ export default function App() {
       text.includes('কোনোটা নেই') ||
       text.includes('কোনোটাই না') ||
       text.includes('অন্য সমস্যা');
+
+    // Pure greeting / small-talk detector (never triggers medical advice, urgency, or AI hallucinated self-care)
+    const isPureGreetingOrAck =
+      /^(hi|hello|hey|hii+|helo|namaste|namaskar|good morning|good afternoon|good evening|how are you|who are you|what can you do|help|yes|yeah|yep|ok|okay|hmm|hm|thanks|thank you|hyan|ha|thik ache|kemon achen|kemon acho)[.!?\s]*$/i.test(
+        lower
+      ) ||
+      /^(হাই|হ্যালো|হ্যালো!|নমস্কার|আসসালামু আলাইকুম|সুপ্রভাত|শুভ সকাল|শুভ বিকাল|শুভ সন্ধ্যা|কেমন আছেন|কেমন আছো|হ্যাঁ|জি|হুম|ঠিক আছে|ধন্যবাদ|সাহায্য করুন)[।.!?\s]*$/.test(
+        text
+      );
+
+    // Clearly non-medical / off-topic question detector (travel, trains, routes, weather, sports, politics, recipes, coding)
+    const isObviouslyOffTopic =
+      !hasPhysicalSymptomDescriptor(text) &&
+      (/\b(how to go|how do i go|how to reach|route to|distance to|train|bus|flight|metro|ticket|hotel|weather|temperature outside|rain today|cricket|football|ipl|score|election|prime minister|movie|song|recipe|cook|biryani|capital of|math|solve|code|python|javascript|stock|share price|kolkata|delhi|mumbai|bangalore)\b/i.test(
+        lower
+      ) ||
+        /(কিভাবে যাব|কি ভাবে জাব|কীভাবে যাব|কিভাবে যাবো|কি ভাবে যাবো|কীভাবে যাবো|রুট|ট্রেন|বাস|ফ্লাইট|মেট্রো|টিকিট|হোটেল|আবহাওয়া|বৃষ্টি|ক্রিকেট|ফুটবল|সিনেমা|গান|রান্না|রেসিপি|রাজনীতি|খবর)/.test(
+          text
+        ));
+
+    const matchedOnCurrentText =
+      overrideOptions?.pathway ||
+      CLINICAL_PATHWAYS.find((p) =>
+        p.keywords.some((kw) => lower.includes(kw.toLowerCase()))
+      ) ||
+      null;
+
+    const currentTextHasHealthContext =
+      Boolean(matchedOnCurrentText) ||
+      hasPhysicalSymptomDescriptor(text) ||
+      lower.includes('allerg') ||
+      lower.includes('pregnan') ||
+      lower.includes('breastfeed') ||
+      text.includes('অ্যালার্জি') ||
+      text.includes('গর্ভবতী');
+
+    const commonSymptomChips = [
+      { labelEn: 'Fever & Body Ache', labelBn: 'জ্বর ও গায়ে ব্যথা', promptEn: 'I have fever and body ache', promptBn: 'আমার জ্বর ও গায়ে ব্যথা হচ্ছে' },
+      { labelEn: 'Stomach Pain / Loose Motion', labelBn: 'পেট ব্যথা / পাতলা পায়খানা', promptEn: 'I have stomach pain and loose motion', promptBn: 'আমার পেট ব্যথা ও পাতলা পায়খানা হচ্ছে' },
+      { labelEn: 'Cold, Cough & Sore Throat', labelBn: 'সর্দি, কাশি ও গলা ব্যথা', promptEn: 'I have cold, cough and sore throat', promptBn: 'আমার সর্দি, কাশি ও গলা ব্যথা হচ্ছে' },
+      { labelEn: 'Acidity & Gas', labelBn: 'অ্যাসিডিটি ও গ্যাস', promptEn: 'I have acidity and gas in stomach', promptBn: 'আমার অ্যাসিডিটি ও গ্যাস হয়েছে' },
+      { labelEn: 'Headache / Migraine', labelBn: 'মাথাব্যথা / মাইগ্রেন', promptEn: 'I have a persistent headache', promptBn: 'আমার মাথাব্যথা হচ্ছে' },
+      { labelEn: 'Back, Neck or Joint Pain', labelBn: 'কোমর, ঘাড় বা গাঁটে ব্যথা', promptEn: 'I have lower back and joint pain', promptBn: 'আমার কোমর ও গাঁটে ব্যথা হচ্ছে' },
+      { labelEn: 'Skin Rash & Itching', labelBn: 'ত্বকে র‍্যাশ ও চুলকানি', promptEn: 'I have an itchy skin rash', promptBn: 'আমার ত্বকে র‍্যাশ ও চুলকানি হচ্ছে' },
+      { labelEn: 'Burning Urination', labelBn: 'প্রস্রাবে জ্বালাপোড়া', promptEn: 'I have burning sensation while urinating', promptBn: 'আমার প্রস্রাবে জ্বালাপোড়া হচ্ছে' }
+    ];
+
+    // Gate 1: Pure greeting before any health issue has been stated — greet warmly with ZERO clinical assumptions or self-care
+    if (!wasAwaitingFinalConfirm && baseFacts.length === 0 && isPureGreetingOrAck) {
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text:
+            replyLang === 'bn'
+              ? 'নমস্কার! আমি MedCare Pro—প্রাপ্তবয়স্কদের (১৮+) স্বাস্থ্য সমস্যা, শারীরিক উপসর্গ ও নিকটস্থ চিকিৎসাসেবা খুঁজতে সাহায্য করি। আপনার কী শারীরিক সমস্যা বা উপসর্গ হচ্ছে তা একটু বিস্তারিত লিখুন (কোথায় এবং কতদিন ধরে হচ্ছে)।'
+              : "Hello! I'm MedCare Pro—here to help with adult (18+) health concerns, physical symptoms, and finding nearby care. Please tell me what physical symptom or health issue you are experiencing (where and since when).",
+          badge: 'MedCare Pro'
+        }
+      ]);
+      return;
+    }
+
+    // Gate 2: Non-health / off-topic question — politely remind user this assistant is strictly for health & medical guidance,
+    // without generating fake medical explanations, self-care, or counting toward clinical closure
+    if (
+      !wasAwaitingFinalConfirm &&
+      !isNoneOfThese &&
+      (isObviouslyOffTopic || (baseFacts.length === 0 && !currentTextHasHealthContext))
+    ) {
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text:
+            replyLang === 'bn'
+              ? 'দুঃখিত, আমি শুধুমাত্র প্রাপ্তবয়স্কদের (১৮+) স্বাস্থ্য ও চিকিৎসা-সংক্রান্ত পরামর্শ এবং নিকটস্থ হাসপাতাল বা ফার্মেসি খুঁজতে সাহায্য করতে পারি। ভ্রমণ বা স্বাস্থ্য-বহির্ভূত সাধারণ প্রশ্নের উত্তর আমি দিতে পারি না। আপনার কোনো শারীরিক উপসর্গ বা স্বাস্থ্য সমস্যা থাকলে নিচে লিখুন, অথবা সাধারণ লক্ষণগুলো থেকে একটি বেছে নিন।'
+              : "I'm sorry, I can only assist with adult (18+) health concerns, physical symptoms, and finding nearby healthcare facilities—I cannot answer travel or non-medical questions. If you have any health concern, please describe your symptom below or tap a common option to begin.",
+          badge: 'MedCare Pro',
+          suggestedSymptoms: baseFacts.length === 0 ? commonSymptomChips : undefined
+        }
+      ]);
+      return;
+    }
 
     const newFacts: ExtractedFact[] = [...baseFacts];
     const addFact = (field: string, value: string) => {
@@ -434,14 +521,13 @@ export default function App() {
 
     setExtractedFacts(newFacts);
 
-    const isBengaliScript = /[\u0980-\u09FF]/.test(text);
-    const replyLang: Language = isBengaliScript ? 'bn' : lang;
     const meaningfulUserTurns = newFacts.length;
 
     const combinedContext = `${newFacts.map((f) => f.value).join(' ')} ${text}`.toLowerCase();
     const matched =
       overrideOptions?.pathway ||
       (overrideOptions?.resetStep ? null : activePathway) ||
+      matchedOnCurrentText ||
       CLINICAL_PATHWAYS.find((p) =>
         p.keywords.some((kw) => combinedContext.includes(kw.toLowerCase()))
       ) ||
@@ -793,7 +879,7 @@ export default function App() {
     if (!overrideCoords && !/^[1-9][0-9]{5}$/.test(cleanPin)) {
       setFacilities([]);
       setCareSearchStatus(
-        'Please enter a valid 6-digit Indian PIN code (e.g., 741235, 741201, 700016, 110048).'
+        'Please enter a valid 6-digit Indian PIN code (e.g., 110001, 400001, 560001, 700001).'
       );
       return;
     }
@@ -868,11 +954,9 @@ export default function App() {
     );
   }
 
-  // Lazy-load the inbuilt single hospital directory file and kick off initial PIN search once
+  // Preload the inbuilt single hospital directory silently in the background (no biased default PIN)
   useEffect(() => {
     ensureHospitalDirectoryLoaded();
-    executeCareSearch('741235', 8);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const displayedFacilities = useMemo(() => {
@@ -1128,9 +1212,11 @@ export default function App() {
             careSearchStatus={careSearchStatus}
             lastFetchedTime={lastFetchedTime}
             onSearchPin={(pin, radius) => executeCareSearch(pin, radius ?? pharmacyRadiusKm, null)}
-            onRadiusChange={(newR) =>
-              executeCareSearch(activePin, newR, isGpsMode ? coords : null)
-            }
+            onRadiusChange={(newR) => {
+              if (isGpsMode || activePin) {
+                executeCareSearch(activePin, newR, isGpsMode ? coords : null);
+              }
+            }}
             onUseGps={handleUseGps}
           />
         )}
@@ -1154,8 +1240,8 @@ export default function App() {
         {activeTab === 'summary' && (
           <SummaryTab
             lang={lang}
-            activePin={activePin}
-            resolvedLocality={resolvedLocality}
+            activePin={activePin || 'Not specified'}
+            resolvedLocality={resolvedLocality || 'Not specified'}
             urgencyLevel={urgencyLevel}
             specialtyFilter={specialtyFilter}
             extractedFacts={extractedFacts}

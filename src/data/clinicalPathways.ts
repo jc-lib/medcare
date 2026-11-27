@@ -783,12 +783,12 @@ export function checkRedFlags(text: string): RedFlagAlert | null {
 }
 
 
-// Fixed Unicode-aware physical symptom matcher (JS \b fails on Bengali characters)
+// Fixed Unicode-aware physical symptom & health-intent matcher (JS \b fails on Bengali characters)
 export function hasPhysicalSymptomDescriptor(text: string): boolean {
   const asciiRx =
-    /\b(pain|ache|fever|cough|cold|rash|itch|burn|vomit|nausea|dizzy|swell|bleed|tired|weak|breath|cramp|head|stomach|chest|back|neck|throat|ear|eye|skin|urine|joint|knee|leg|arm|bp|sugar|sleep|anxiety|period|pelvic|gas|poti|paykhana|jor|byatha|betha|batha|kashi|sordi|sardi|bomi|matha|pet|buk|komor|ghar|chokh|kan|prosrab)\b/i;
+    /\b(pain|ache|fever|cough|cold|flu|rash|itch|burn|vomit|nausea|dizzy|vertigo|swell|bleed|tired|weak|fatigue|breath|wheeze|asthma|cramp|spasm|numb|tingl|head|headache|migraine|stomach|abdomen|belly|chest|back|neck|throat|ear|eye|skin|urine|urinary|kidney|liver|heart|lung|joint|knee|leg|arm|hand|foot|ankle|shoulder|tooth|teeth|gum|dental|mouth|ulcer|bp|blood pressure|sugar|diabetes|thyroid|cholesterol|sleep|insomnia|stress|anxiety|depress|period|menstru|pelvic|pregnan|allerg|acid|acidity|gas|gastric|bloat|indigestion|diarrh|constipat|poti|paykhana|loose motion|stool|infection|wound|cut|injury|fracture|sprain|hair fall|dandruff|acne|pimple|symptom|health|medical|medicine|tablet|capsule|syrup|doctor|hospital|clinic|pharmacy|otc|dose|dosage|jor|jwar|jwor|byatha|betha|batha|kashi|khasi|sordi|sardi|bomi|matha|dhoreche|dhorechhe|pet|pete|buk|buke|komor|ghar|chokh|kan|prosrab|chulkani|ombol|ombul|jala|oshudh|oshud|daktar|shorir|durbol|shash|koshto)\b/i;
   const bengaliRx =
-    /(ব্যথা|ব্যাথা|জ্বর|কাশি|সর্দি|বমি|মাথা|পেট|বুক|কোমর|ঘাড়|চোখ|কান|ত্বক|প্রস্রাব|দুর্বল|গ্যাস|গাস|চুলকানি|অম্বল|জ্বালা)/;
+    /(ব্যথা|ব্যাথা|জ্বর|কাশি|সর্দি|বমি|মাথা|পেট|বুক|কোমর|ঘাড়|চোখ|কান|ত্বক|প্রস্রাব|দুর্বল|গ্যাস|গাস|চুলকানি|অম্বল|জ্বালা|অ্যাসিডিটি|গ্যাস্ট্রিক|ডায়রিয়া|পায়খানা|কোষ্ঠকাঠিন্য|শ্বাসকষ্ট|শ্বাস|ফোলা|রক্ত|ক্ষত|আঘাত|দাঁত|মাড়ি|হাঁটু|হাত|পা|গলা|শরীর|অসুস্থ|রোগ|উপসর্গ|লক্ষণ|স্বাস্থ্য|অ্যালার্জি|ওষুধ|ডাক্তার|হাসপাতাল|প্রেসার|সুগার|ডায়াবেটিস|থাইরয়েড|ঘুম|মাইগ্রেন|অবসাদ|ক্লান্ত|ধরেছে|ধোরেচে|ঘোরা|গর্ভবতী|র‍্যাশ)/;
   return asciiRx.test(text) || bengaliRx.test(text);
 }
 

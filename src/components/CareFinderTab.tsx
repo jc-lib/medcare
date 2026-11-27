@@ -91,9 +91,13 @@ export function CareFinderTab({
       ? 'clinic doctor'
       : 'hospital';
 
+  const hasActiveLocation = isGpsMode || Boolean(activePin);
+
   const mapLocationQuery = isGpsMode
     ? `${coords.lat.toFixed(4)},${coords.lon.toFixed(4)}`
-    : `${activePin} India`;
+    : activePin
+    ? `${activePin} India`
+    : 'India';
 
   return (
     <div className="space-y-6">
@@ -277,7 +281,24 @@ export function CareFinderTab({
           ) : displayedFacilities.length === 0 ? (
             <div className="bg-white p-8 rounded-2xl border border-slate-300/80 text-center space-y-3">
               <>
-                  {careSearchStatus &&
+                  {!hasActiveLocation && !careSearchStatus ? (
+                    <>
+                      <p className="text-base font-extrabold text-[#003B5C]">
+                        Enter any 6-digit Indian PIN code or use Device GPS
+                      </p>
+                      <p className="text-xs text-[#3B556E] max-w-md mx-auto">
+                        Search nearby pharmacies, clinics, nursing homes & hospitals anywhere in India using live OpenStreetMap and the National Hospital Directory.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={onUseGps}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#003B5C] hover:bg-[#0A4D68] text-white text-xs font-bold transition"
+                      >
+                        <Navigation className="w-3.5 h-3.5 text-[#5CE1E6]" />
+                        Use My Current Location (GPS)
+                      </button>
+                    </>
+                  ) : careSearchStatus &&
                   (/not found|valid 6-digit/i.test(careSearchStatus)) &&
                   allFacilities.length === 0 ? (
                     <>
@@ -442,11 +463,11 @@ export function CareFinderTab({
         <div className="lg:col-span-5 bg-white p-4 rounded-2xl border border-slate-300/80 space-y-3 shadow-2xs sticky top-24">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold text-[#003B5C]">
-              Live Map View — {isGpsMode ? 'GPS Location' : `PIN ${activePin}`}
+              Live Map View — {isGpsMode ? 'GPS Location' : activePin ? `PIN ${activePin}` : 'India'}
             </h3>
             <a
               href={`https://www.google.com/maps/search/${encodeURIComponent(
-                `${mapQueryLabel} near ${mapLocationQuery}`
+                hasActiveLocation ? `${mapQueryLabel} near ${mapLocationQuery}` : `${mapQueryLabel} in India`
               )}`}
               target="_blank"
               rel="noreferrer"
@@ -463,8 +484,8 @@ export function CareFinderTab({
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                `${mapQueryLabel} near ${mapLocationQuery}`
-              )}&z=13&output=embed`}
+                hasActiveLocation ? `${mapQueryLabel} near ${mapLocationQuery}` : 'India'
+              )}&z=${hasActiveLocation ? 13 : 5}&output=embed`}
             />
           </div>
           <p className="text-[11px] text-[#3B556E]">

@@ -46,8 +46,8 @@ export function WellnessTab({
   setCompletedHabits
 }: WellnessTabProps) {
   const dailyFeaturedPillar = useMemo(() => {
-    const dayOfYear = Math.floor(Date.now() / 86400000);
-    return WELLNESS_PILLARS[dayOfYear % WELLNESS_PILLARS.length];
+    const istDayIndex = Math.floor((Date.now() + 5.5 * 3600000) / 86400000);
+    return WELLNESS_PILLARS[istDayIndex % WELLNESS_PILLARS.length];
   }, []);
 
   return (

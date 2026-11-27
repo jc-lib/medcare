@@ -1,0 +1,6 @@
+{
+  "name": "MedCare Pro — Mindful Medical Mapping",
+  "description": "Bilingual adult (18+) health-information, deterministic clinical triage, and PIN-code-aware healthcare navigation companion.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
